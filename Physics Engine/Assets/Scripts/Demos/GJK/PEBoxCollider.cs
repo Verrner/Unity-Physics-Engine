@@ -1,0 +1,19 @@
+﻿using UnityEngine;
+
+namespace PE.Demos.GJK
+{
+    internal class PEBoxCollider : MonoBehaviour, ICollider
+    {
+        [SerializeField] private Bounds bounds;
+        
+        IConvexColliderPart[] ICollider.ConvexParts => new IConvexColliderPart[]
+            { new BoxConvexColliderPart(bounds, transform) };
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.green;
+            var mesh = Resources.Load<GameObject>("BoxMesh").GetComponent<MeshFilter>().sharedMesh;
+            Gizmos.DrawWireMesh(mesh, transform.position, transform.rotation, transform.localScale);
+        }
+    }
+}
