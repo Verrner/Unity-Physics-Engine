@@ -1,10 +1,9 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions.Implementation
 {
     [RequireComponent(typeof(MeshFilter))]
-    public class SBSMeshCollider : MonoBehaviour, ICollider
+    public class PEMeshCollider : MonoBehaviour, ICollider
     {
         [SerializeField] private MeshFilter meshFilter;
 

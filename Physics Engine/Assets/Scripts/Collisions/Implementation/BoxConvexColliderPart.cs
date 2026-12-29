@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions.Implementation
 {
     public sealed class BoxConvexColliderPart : IConvexColliderPart
     {

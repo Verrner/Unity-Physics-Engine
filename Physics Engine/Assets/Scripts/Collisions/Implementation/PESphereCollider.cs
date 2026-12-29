@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions.Implementation
 {
-    public sealed class SBSSphereCollider : MonoBehaviour, ICollider
+    public sealed class PESphereCollider : MonoBehaviour, ICollider
     {
         [SerializeField] private float radius;
         

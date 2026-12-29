@@ -1,4 +1,4 @@
-namespace SBS.Collisions
+namespace PE.Collisions
 {
     public interface ICollider
     {

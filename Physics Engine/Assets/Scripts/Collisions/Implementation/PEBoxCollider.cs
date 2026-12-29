@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions.Implementation
 {
-    public class SBSBoxCollider : MonoBehaviour, ICollider
+    public class PEBoxCollider : MonoBehaviour, ICollider
     {
         [SerializeField] private Bounds bounds;
         

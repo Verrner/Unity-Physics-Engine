@@ -2,7 +2,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions.Implementation
 {
     public sealed class MeshConvexColliderPart : IConvexColliderPart
     {

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions
 {
     internal enum SimplexType
     {

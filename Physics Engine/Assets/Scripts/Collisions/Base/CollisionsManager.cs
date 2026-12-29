@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using UnityEngine;
 
-namespace SBS.Collisions
+namespace PE.Collisions
 {
     public sealed class CollisionsManager : MonoBehaviour
     {
