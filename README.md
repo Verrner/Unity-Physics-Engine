@@ -26,8 +26,9 @@ GJK is a rather interesting and elegant algorithm. To be honest, implementing it
 
 GJK works around **Minkowski difference**. Minkowski difference is pretty easy to understand: it is a volume of points, each one of which is a difference between two different points of two shapes.
 
-![Minkowski Difference example](/README Resources/Minkowski Difference.png)
-<center><i>Example of Minkowski Difference. Here, red sphere is an origin and white spheres are a part of the Minkowski Difference of two shapes. You can experiment with it in "Minkowski Difference Demo" scene.</i></center>
+![Minkowski Difference example](https://github.com/Verrner/Unity-Physics-Engine/blob/main/README%20Resources/Minkowski%20Difference.png)
+
+In the picture you can see an example of Minkowski Difference. Here, red sphere is an origin and white spheres are a part of the Minkowski Difference of two shapes. You can experiment with it in "Minkowski Difference Demo" scene.
 
 What is interesting, when two shapes, regardless of their topology, collide, difference between at least two of their points must be a vector (0;0;0) - an *origin*. So, to know whether to shapes collide, all you need to do is to understand whether these shapes' Minkowski difference contains an origin.
 
@@ -78,7 +79,6 @@ If one of the checks are false (there is always only one), we need to determine 
 
 Be sure to check each of the points as I mentioned in the step two and if the simplex does not already contain a new point. If any of these checks are false, than the shapes are not colliding.
 
-![[GJK Demo.png]]
-<center><i>It is a demo for the GJK algorithm. You can inspect it in the "GJK Demo" scene.</i></center>
+![GJK Demo](https://github.com/Verrner/Unity-Physics-Engine/blob/main/README%20Resources/GJK%20Demo.png)
 
-You can choose any of the existing objects in the demo scene. You also can duplicate any of them and change their settings. For objects that marked as Mesh, you can change mesh for whichever convex mesh you want in a Mesh Filter component.
+In this picture you can see a demo for the GJK algorithm. You can inspect it in the "GJK Demo" scene. You can choose any of the existing objects in the demo scene. You also can duplicate any of them and change their settings. For objects that marked as Mesh, you can change mesh for whichever convex mesh you want in a Mesh Filter component.
