@@ -38,7 +38,7 @@ It is important to understand that to know whether the Minkowski Difference cont
 
 What you need is the topology of the surface of the Minkowski Difference. For that, there is no need for the difference of all points, only the difference that will result in the most distant point in certain direction.
 
-This difference (while working with convex shapes) is the result of subtracting the point with the smallest projection on the direction from the point with the biggest projection. Also, the point with the smallest projection on the direction *d* is always the point with the biggest projection on the direction *-d*. 
+This difference (while working with convex shapes) is the result of subtracting the point with the smallest projection on the direction from the point with the biggest projection. Also, the point with the smallest projection on the direction `d` is always the point with the biggest projection on the direction `-d`. 
 
 So, in GJK the point with the biggest projection on a direction is called **Support points**. These support points are what define the shape of the Minkowski Difference.
 
@@ -52,7 +52,7 @@ Building a simplex is techically consists of four steps:
 3. Triangle
 4. Tetrahedron
 
-First step, point, is the easiest one - you have to get a support point in a random direction (though a good guess can speed up algorithm a little) and subtract a support point in the opposite direction. **This operation is an important one, so lets say that a support point of the Minkowski Difference in the direction *d* is a support point of one shape in the direction *d* minus a support point of the other shape in the direction *-d*.**
+First step, point, is the easiest one - you have to get a support point in a random direction (though a good guess can speed up algorithm a little) and subtract a support point in the opposite direction. **This operation is an important one, so lets say that a support point of the Minkowski Difference in the direction `d` is a support point of one shape in the direction `d` minus a support point of the other shape in the direction `-d`.**
 
 Second step, line, is also fairly simple. First, you get direction from the point from step one towards the origin, and then get the support point of the Minkowski Difference in this direction. After that, you have to check whether this point is placed after the origin. Doing that is simple, you just need to get the dot product of the second point and the direction. If the dot product is greater than zero, point is on the other side. If it is not, than shapes are not colliding. **This operation is also an important one, so even if I do not say it explicitly, you have to check every point of the simplex this way.**
 
@@ -60,12 +60,11 @@ After compliting the line, you need to get the third point, but to do it, you ne
 
 It is fairly simple. Lets say, the first point is called A, the second - B, and the origin - O. Then:
 
-$$
+```
 normal=cross(O-A,B-A)
-$$
-$$
 direction = cross(normal,B-A)
-$$
+```
+
 Also, you need to check whether direction is pointing towards the origin. To do that, calculate dot product of any point on the line and the direction, and if it is positive, you have to inverse the direction.
 
 After getting this direction, you have to get the support point of the Minkowski Difference and add it to the simplex. After that, you have to check whether the origin lies within the triangle. To do that, calculate normal as in the second step, but instead of using the origin, use the opposite point *(for triangle ABC, C is the opposite point for the line AB)* and inverse it. Resulting direction will be the normal vector, pointing outwards from the triangle. Then, you check whether a dot product
