@@ -1,14 +1,5 @@
 # Unity Physics Engine
 
-## Contents
-1. [[#Introduction]]
-2. [[#Part 1 Collision detection via GJK algorithm]]
-	1. [[#Choosing the algorithm]]
-	2. [[#Underlying principles]]
-		1. [[#Minkowski Difference]]
-		2. [[#Support points]]
-		3. [[#Building a simplex]]
-
 ## Introduction
 
 Greetings, everyone who reads this. My name is Artem, and I am creating this project as an example of my ability to understand and implement complex algorithms. Consider this as an addition to my portfolio.
@@ -35,7 +26,7 @@ GJK is a rather interesting and elegant algorithm. To be honest, implementing it
 
 GJK works around **Minkowski difference**. Minkowski difference is pretty easy to understand: it is a volume of points, each one of which is a difference between two different points of two shapes.
 
-![[Minkowski Difference.png|700]]
+![Minkowski Difference example](/README Resources/Minkowski Difference.png)
 <center><i>Example of Minkowski Difference. Here, red sphere is an origin and white spheres are a part of the Minkowski Difference of two shapes. You can experiment with it in "Minkowski Difference Demo" scene.</i></center>
 
 What is interesting, when two shapes, regardless of their topology, collide, difference between at least two of their points must be a vector (0;0;0) - an *origin*. So, to know whether to shapes collide, all you need to do is to understand whether these shapes' Minkowski difference contains an origin.
