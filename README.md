@@ -116,7 +116,9 @@ You can get the normal and the depth of the collision from that face. With baryc
 
 ### Demo
 
-`There is no demo yet.`
+![EPA Demo](https://github.com/Verrner/Unity-Physics-Engine/blob/main/README%20Resources/EPA%20Demo.png)
+
+In this picture you can see a demo for the EPA. It works similarly to the GJK demo. You can find the EPA demo in the "EPA Demo" scene.
 
 ## Part 3. Determining actual points of the collision via Clipping
 
