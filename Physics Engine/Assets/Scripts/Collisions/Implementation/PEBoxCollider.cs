@@ -15,7 +15,8 @@ namespace PE.Collisions.Implementation
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.green;
-            Gizmos.DrawWireCube(bounds.center + transform.position, bounds.size);
+            var mesh = Resources.Load<GameObject>("BoxMesh").GetComponent<MeshFilter>().sharedMesh;
+            Gizmos.DrawWireMesh(mesh, transform.TransformPoint(bounds.center), transform.rotation, new Vector3(bounds.extents.x * transform.localScale.x, bounds.extents.y * transform.localScale.y, bounds.extents.z * transform.localScale.z));
         }
     }
 }

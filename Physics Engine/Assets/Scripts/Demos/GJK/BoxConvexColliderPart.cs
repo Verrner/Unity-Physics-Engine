@@ -18,9 +18,9 @@ namespace PE.Demos.GJK
             direction = _transform.InverseTransformDirection(direction);
 
             Vector3 point = new Vector3(
-                (direction.x >= 0 ? _bounds.extents.x : -_bounds.extents.x) + _bounds.center.x,
-                (direction.y >= 0 ? _bounds.extents.y : -_bounds.extents.y) + _bounds.center.y,
-                (direction.z >= 0 ? _bounds.extents.z : -_bounds.extents.z) + _bounds.center.z
+                (direction.x >= 0 ? _bounds.extents.x : -_bounds.extents.x) * .5f + _bounds.center.x,
+                (direction.y >= 0 ? _bounds.extents.y : -_bounds.extents.y) * .5f + _bounds.center.y,
+                (direction.z >= 0 ? _bounds.extents.z : -_bounds.extents.z) * .5f + _bounds.center.z
             );
 
             return _transform.TransformPoint(point);
