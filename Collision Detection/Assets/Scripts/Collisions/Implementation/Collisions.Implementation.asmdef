@@ -1,0 +1,16 @@
+{
+    "name": "Collisions.Implementation",
+    "rootNamespace": "",
+    "references": [
+        "GUID:bd8e989eb03666b4aa90e767207088f9"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
