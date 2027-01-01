@@ -1,28 +1,24 @@
-# Unity Physics Engine
+# Unity Collision Detection
 
 ## Introduction
 
 Greetings, everyone who reads this. My name is Artem, and I am creating this project as an example of my ability to understand and implement complex algorithms. Consider this as an addition to my portfolio.
 
-What I am trying to implement is something I was interested in for a long time: my own physics engine. Surely, there is already implemented version of physics engine in Unity, but I have always wondered how it works behind the scene.
+What I am trying to implement is something I was interested in for a long time: my own collision detection. Surely, there is already implemented version of collision detection in Unity, but I have always wondered how it works behind the scene.
 
-Before beginning, I also must decide what tools among Unity toolkit I can use. With the goal of understanding underlying principles of physics engines in mind, I decided to restrain from using everything but rendering, inspector and assets database. All functions that my physics engine should have, such as collision detection and physics simulation, I am going to implement myself.
+Before beginning, I also must decide what tools among Unity toolkit I can use. With the goal of understanding underlying principles of collision detection in mind, I decided to restrain from using everything but rendering, inspector and assets database. All functions that my collision detection should have, such as understanding whether two objects are colliding and if they do, where and how they are colliding.
 
-## Part 1: Collision detection via GJK algorithm
+## Part 1: Knowing whether two objects are colliding with the GJK algorithm
 
-First function that I needed to implement is, of course, **collision detection**. With the goal in mind, I did research and found out about a lot of different collision detection algorithms, many of which, however, had one crucial flaw that I needed to get rid of in order to create physics engine: they implemented collisions between certain types of primitives, such as spheres or cubes. I wanted for my engine to work with almost any kind of mesh. After a bit of time, I found out about **GJK (Gilbert–Johnson–Keerthi) algorithm**.
+First function that I needed to implement is, of course, collision detection in general. I needed to teach a computer to determine whether an object collide with other objects. With the goal in mind, I did research and found out about a lot of different collision detection algorithms, many of which, however, had one crucial flaw that I needed to get rid of: they implemented collisions between certain types of primitives, such as spheres or cubes. I wanted for my detection algorithm to work with almost any kind of mesh. After a bit of time, I found out about the **GJK (Gilbert–Johnson–Keerthi) algorithm**.
 
-GJK algorithm works with any kinds of convex shapes, which was exactly what I wanted. It is also fast, so it is possible for me to make it work in runtime.
-
-There is also an extended version, which provides the distance between two closest points of objects, but I decided against implementing it because simple physics engine that I wanted to create has no need for that distance.
-
-GJK is a rather interesting and elegant algorithm. To be honest, implementing it was a very interesting experience for me.
+The GJK algorithm works with any kinds of convex shapes, which was exactly what I wanted. It is also fast, so it is possible for me to make it work in runtime. The GJK is a rather interesting and elegant algorithm. To be honest, implementing it was a very interesting experience for me.
 
 ### Minkowski Difference
 
-GJK works around **Minkowski difference**. Minkowski difference is pretty easy to understand: it is a volume of points, each one of which is a difference between two different points of two shapes.
+The GJK works around **Minkowski difference**. Minkowski difference is pretty easy to understand: it is a volume of points, each one of which is a difference between two different points of two shapes.
 
-![Minkowski Difference example](https://github.com/Verrner/Unity-Physics-Engine/blob/main/README%20Resources/Minkowski%20Difference.png)
+![Minkowski Difference example](https://github.com/Verrner/Unity-Collision-Detection/blob/main/README%20Resources/Minkowski%20Difference.png)
 
 In the picture you can see an example of Minkowski Difference. Here, red sphere is an origin and white spheres are a part of the Minkowski Difference of two shapes. You can experiment with it in "Minkowski Difference Demo" scene.
 
@@ -36,11 +32,11 @@ What you need is the topology of the surface of the Minkowski Difference. For th
 
 This difference (while working with convex shapes) is the result of subtracting the point with the smallest projection on the direction from the point with the biggest projection. Also, the point with the smallest projection on the direction `d` is always the point with the biggest projection on the direction `-d`. 
 
-So, in GJK the point with the biggest projection on a direction is called **Support points**. These support points are what define the shape of the Minkowski Difference.
+So, in the GJK the point with the biggest projection on a direction is called **Support points**. These support points are what define the shape of the Minkowski Difference.
 
 ### Building a simplex
 
-The last and the most interesting part of GJK is calculating whether the shape defined by support points is containing the origin. To do it, GJK is constantly building a simplex - the simplest shape in certain dimension (triangle in 2D, tetrahedron in 3D) - until one of them either is the closest to the origin but does not contain it (meaning, the shapes are not colliding) or contains the origin (meaning, the shapes are colliding).
+The last and the most interesting part of the GJK is calculating whether the shape defined by support points is containing the origin. To do it, the GJK is constantly building a simplex - the simplest shape in certain dimension (triangle in 2D, tetrahedron in 3D) - until one of them either is the closest to the origin but does not contain it (meaning, the shapes are not colliding) or contains the origin (meaning, the shapes are colliding).
 
 Building a simplex is techically consists of four steps:
 1. Point
@@ -74,13 +70,13 @@ If one of the checks are false (there is always only one), we need to determine 
 
 Be sure to check each of the points as I mentioned in the step two and if the simplex does not already contain a new point. If any of these checks are false, than the shapes are not colliding.
 
-![GJK Demo](https://github.com/Verrner/Unity-Physics-Engine/blob/main/README%20Resources/GJK%20Demo.png)
+![The GJK Demo](https://github.com/Verrner/Unity-Collision-Detection/blob/main/README%20Resources/GJK%20Demo.png)
 
 In this picture you can see a demo for the GJK algorithm. You can inspect it in the "GJK Demo" scene. You can choose any of the existing objects in the demo scene. You also can duplicate any of them and change their settings. For objects that marked as Mesh, you can change mesh for whichever convex mesh you want in a Mesh Filter component.
 
 ## Part 2. Normal and depth via EPA
 
-The GJK algorithm allows to know whether two objects collide, but it is not enough for a physics engine. For a physics engine I had in mind, I needed to know where objects collided, how deep they intersected with each other and a direction of this collision. To do that, I needed a second algorithm that works greatly with GJK - **EPA (Extending Polytope Algorithm)**.
+The GJK algorithm allows to know whether two objects collide, but it is not enough. For the collision detection algorithm I had in mind, I needed to know where objects collided, how deep they intersected with each other and a direction of this collision. To do that, I needed a second algorithm that works greatly with the GJK - **EPA (Extending Polytope Algorithm)**.
 
 The idea of the algorithm is fairly simple, but, to be honest, I had a hard time making it work. It involves a lot of work with topology. There is no room for any mistake, so implementing it was the hardest part so far.
 
@@ -116,7 +112,7 @@ You can get the normal and the depth of the collision from that face. With baryc
 
 ### Demo
 
-![EPA Demo](https://github.com/Verrner/Unity-Physics-Engine/blob/main/README%20Resources/EPA%20Demo.png)
+![EPA Demo](https://github.com/Verrner/Unity-Collision-Detection/blob/main/README%20Resources/EPA%20Demo.png)
 
 In this picture you can see a demo for the EPA. It works similarly to the GJK demo. You can find the EPA demo in the "EPA Demo" scene.
 
