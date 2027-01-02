@@ -125,3 +125,15 @@ To do that, you need to get actual colliding faces. It is easy to determine whic
 Than determine vertices of the clipped shape by projecting edges of the other face on the reference face and checking whether points of projections are inside of the reference face. If all are, add all of them into resulting points. If all are not, do nothing. If one of them are, but the other are not, add the first one into resulting points and then calculate an interpolation between these two points by distance from the closest edge of the reference face and add this interpolation into resulting points.
 
 After that, return these resulting points as collision points.
+
+## Conclusion
+
+To conclude, in the span of few weeks I managed to implement a collision detection system from scratch. It was interesting to understand principles behind such a low level technique and hard to implement it by myself, but in the end, I learned a lot of things not only about collisions, but about vectors and topology.
+
+You can inspect the result of my work by downloading and importing the [Unity Package](https://github.com/Verrner/Unity-Collision-Detection/blob/main/Package.unitypackage). There are all of my scripts and demo scenes.
+
+![Collision Demo](https://github.com/Verrner/Unity-Collision-Detection/blob/main/README%20Resources/Collision%20Demo.png)
+
+There is also a demo scene for inspecting collisions - **"Collisions Demo"** scene. Both gizmos and the inspector works only for the selected object, though, so I recommend pinning the inspector tab with the manager object selected, and then move and interact with any object in the scene.
+
+Thank you for your time.
